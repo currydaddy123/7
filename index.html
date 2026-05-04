@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GR101EL – Faisal Practice Set (Chapters 6, 7, 8)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    background: #f0ebf8;
+    color: #202124;
+    padding: 24px 12px 80px;
+    min-height: 100vh;
+  }
+  .form-wrap { max-width: 760px; margin: 0 auto; }
+
+  .header-card {
+    background: #fff;
+    border-radius: 8px;
+    border-top: 10px solid #673ab7;
+    padding: 24px 24px 28px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 2px rgba(60,64,67,0.08);
+  }
+  .header-card h1 {
+    font-size: 32px;
+    font-weight: 400;
+    color: #202124;
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+  .header-card .subtitle {
+    font-size: 14px;
+    color: #5f6368;
+    margin-bottom: 16px;
+  }
+  .header-card .desc {
+    font-size: 14px;
+    color: #202124;
+    line-height: 1.5;
+    padding-top: 16px;
+    border-top: 1px solid #dadce0;
+  }
+  .required-note {
+    font-size: 12px;
+    color: #d93025;
+    margin-top: 12px;
+  }
+
+  .chapter-card {
+    background: #fff;
+    border-radius: 8px;
+    border-left: 6px solid #673ab7;
+    padding: 18px 24px;
+    margin: 18px 0 12px;
+    box-shadow: 0 1px 2px rgba(60,64,67,0.08);
+  }
+  .chapter-card h2 {
+    font-size: 18px;
+    font-weight: 500;
+    color: #673ab7;
+    margin-bottom: 4px;
+  }
+  .chapter-card .ch-meta {
+    font-size: 13px;
+    color: #5f6368;
+  }
+  .section-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #5f6368;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 14px 24px 6px;
+  }
+
+  .q-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 2px rgba(60,64,67,0.08);
+    transition: box-shadow 0.15s;
+  }
+  .q-card:focus-within {
+    box-shadow: 0 1px 3px rgba(60,64,67,0.16);
+  }
+  .q-text {
+    font-size: 15px;
+    color: #202124;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .q-text .num {
+    font-weight: 500;
+    color: #5f6368;
+    margin-right: 4px;
+  }
+  .q-text .req-star { color: #d93025; margin-left: 2px; }
+
+  .options { display: flex; flex-direction: column; gap: 4px; }
+  .opt-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #202124;
+    line-height: 1.45;
+    transition: background 0.1s;
+  }
+  .opt-label:hover { background: #f8f4fc; }
+  .opt-label input {
+    margin-top: 2px;
+    accent-color: #673ab7;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+  .opt-label .opt-letter {
+    color: #5f6368;
+    font-weight: 500;
+    margin-right: 2px;
+  }
+
+  .q-card.correct { border-left: 4px solid #1e8e3e; }
+  .q-card.incorrect { border-left: 4px solid #d93025; }
+  .q-card.unanswered { border-left: 4px solid #f9ab00; }
+
+  .opt-label.correct-opt {
+    background: #e6f4ea;
+    color: #1e8e3e;
+    font-weight: 500;
+  }
+  .opt-label.wrong-pick {
+    background: #fce8e6;
+    color: #d93025;
+    text-decoration: line-through;
+  }
+  .opt-label.correct-opt::after {
+    content: '✓';
+    margin-left: auto;
+    color: #1e8e3e;
+    font-weight: 700;
+  }
+  .opt-label.wrong-pick::after {
+    content: '✗';
+    margin-left: auto;
+    color: #d93025;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .result-tag {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .result-tag.r-correct { background: #e6f4ea; color: #1e8e3e; }
+  .result-tag.r-wrong { background: #fce8e6; color: #d93025; }
+  .result-tag.r-blank { background: #fef7e0; color: #b06000; }
+
+  .submit-bar {
+    position: sticky;
+    bottom: 16px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 14px 20px;
+    margin-top: 24px;
+    box-shadow: 0 2px 8px rgba(60,64,67,0.18);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .progress-text { font-size: 13px; color: #5f6368; }
+  .btn {
+    background: #673ab7;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: 0.25px;
+    transition: background 0.15s, box-shadow 0.15s;
+  }
+  .btn:hover { background: #5e35b1; box-shadow: 0 1px 3px rgba(0,0,0,0.16); }
+  .btn-secondary {
+    background: #fff;
+    color: #673ab7;
+    border: 1px solid #dadce0;
+  }
+  .btn-secondary:hover { background: #f8f4fc; }
+
+  .score-panel {
+    background: linear-gradient(135deg, #673ab7 0%, #9c27b0 100%);
+    color: #fff;
+    border-radius: 8px;
+    padding: 32px 24px;
+    margin-bottom: 16px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(60,64,67,0.16);
+  }
+  .score-panel.hidden { display: none; }
+  .score-panel h2 { font-size: 22px; font-weight: 400; margin-bottom: 8px; }
+  .score-big {
+    font-size: 56px;
+    font-weight: 300;
+    line-height: 1;
+    margin: 16px 0 8px;
+  }
+  .score-pct { font-size: 18px; opacity: 0.9; }
+  .score-breakdown {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .score-breakdown div { background: rgba(255,255,255,0.15); padding: 8px 14px; border-radius: 16px; }
+
+  .form-footer {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 12px;
+    color: #5f6368;
+    padding: 12px;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 12px 8px 80px; }
+    .header-card h1 { font-size: 24px; }
+    .q-card, .header-card { padding: 16px; }
+    .score-big { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+<div class="form-wrap">
+
+  <div class="header-card">
+    <h1>GR101EL – Faisal Practice Set</h1>
+    <p class="subtitle">Chapters 6, 7 & 8 · 152 Questions · 110 MCQ + 42 True/False · 3 Sections</p>
+    <p class="desc">
+      Practice quiz from <strong>Faisal's</strong> question bank covering three chapters with both MCQs and True/False: <strong>Chapter 6</strong> (40 Qs: Mary Haynes, SQ3R, Pavlov, Bloom's Taxonomy), <strong>Chapter 7</strong> (49 Qs: Chandra McQueen, Cornell, Think Links, antebellum, chunking, flash cards), and <strong>Chapter 8</strong> (63 Qs: Suzanne Malveaux, test anxiety, all question-type strategies, qualifiers, essay writing, finals prep). All correct answers verified against Faisal's answer keys. Answer all questions then click <strong>Submit</strong>.
+    </p>
+    <p class="required-note">* Indicates required question</p>
+  </div>
+
+  <div id="score-panel" class="score-panel hidden">
+    <h2>Your Score</h2>
+    <div class="score-big" id="score-big">0 / 152</div>
+    <div class="score-pct" id="score-pct">0%</div>
+    <div class="score-breakdown">
+      <div>✓ Correct: <strong id="s-correct">0</strong></div>
+      <div>✗ Wrong: <strong id="s-wrong">0</strong></div>
+      <div>— Skipped: <strong id="s-blank">0</strong></div>
+    </div>
+  </div>
+
+  <form id="quiz-form" novalidate>
+    <div id="questions-container"></div>
+
+    <div class="submit-bar">
+      <span class="progress-text" id="progress-text">0 of 152 answered</span>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-secondary" id="reset-btn">Clear form</button>
+        <button type="submit" class="btn" id="submit-btn">Submit</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="form-footer">Practice quiz · auto-graded · Faisal Set (Ch 6, 7, 8)</div>
+</div>
+
+<script>
+const QUIZ_DATA = [{"title": "Chapter 6 — Reading, Research & Writing", "mcqs": [{"text": "What was Mary Haynes' major at Stanford University?", "options": ["Sociology", "Psychology", "Communication", "Political Science"], "correct": 2}, {"text": "Which family background did Mary come from?", "options": ["Academically competitive", "Politically active", "Economically privileged", "Artistically inclined"], "correct": 1}, {"text": "Which role did Mary serve in at Stanford?", "options": ["Teaching assistant", "Research fellow", "Resident assistant", "Student counselor"], "correct": 2}, {"text": "What academic activity did Mary enjoy the most?", "options": ["Writing essays", "Group projects", "Research and reading", "Public speaking"], "correct": 2}, {"text": "Why did Mary struggle with writing papers?", "options": ["Poor grammar skills", "Difficulty organizing ideas", "Lack of research material", "Fear of criticism"], "correct": 1}, {"text": "What question did Mary often ask herself about writing papers?", "options": ["Why are papers graded?", "Why do professors assign essays?", "Why write papers when professors already know the information?", "Why is research important?"], "correct": 2}, {"text": "What tragic event deeply affected Mary early in college?", "options": ["Loss of a scholarship", "Failure in a course", "Deaths in her friend's family", "Academic probation"], "correct": 2}, {"text": "Which illness caused the death of her friend's younger brother?", "options": ["Flu", "Pneumonia", "Chickenpox", "COVID-19"], "correct": 2}, {"text": "What academic subject did Mary use to explore grief?", "options": ["Psychology", "Sociology", "Literature", "Philosophy"], "correct": 1}, {"text": "What two major challenges did Mary face while studying grief?", "options": ["Time and finances", "Research and exams", "Emotional and academic hurdles", "Motivation and attendance"], "correct": 2}, {"text": "What is the main idea of Mary Haynes' story?", "options": ["Writing is more important than reading", "Emotional resilience and academic skills are both essential", "Research is the hardest college skill", "Social life interferes with learning"], "correct": 1}, {"text": "Why is college reading more complex than high school reading?", "options": ["It includes longer texts", "It requires deep understanding", "It is always self-assigned", "It has fewer examples"], "correct": 1}, {"text": "Deep understanding helps students with:", "options": ["Speed and accuracy", "Grades only", "Retention and application", "Memorization only"], "correct": 2}, {"text": "What should students ask before starting a reading assignment?", "options": ["How long is the chapter?", "Who wrote this text?", "Why am I reading this?", "Will this be on the exam?"], "correct": 2}, {"text": "Where can students find guidance about reading focus?", "options": ["Library catalog", "Course syllabus", "Classmates", "Online forums"], "correct": 1}, {"text": "Which factor does NOT affect reading success?", "options": ["Study location", "Time of day", "Textbook price", "Distractions"], "correct": 2}, {"text": "How should students prioritize heavy reading workloads?", "options": ["By interest level", "By deadlines and complexity", "Alphabetically", "By page numbers"], "correct": 1}, {"text": "Which is NOT a key reading purpose listed in the lecture?", "options": ["To understand", "To evaluate analytically", "To memorize", "For practical application"], "correct": 2}, {"text": "What is an internal distraction?", "options": ["Phone notifications", "Noise from others", "Hunger or restlessness", "Social media"], "correct": 2}, {"text": "What improves focus by connecting material to personal goals?", "options": ["Extrinsic motivation", "Intrinsic motivation", "External rewards", "Competition"], "correct": 1}, {"text": "Reading is described as a ______ communication process.", "options": ["One-way", "Passive", "Two-way", "Mechanical"], "correct": 2}, {"text": "What does SQ3R stand for?", "options": ["Study, Question, Read, Repeat, Review", "Survey, Question, Read, Recite, Review", "Scan, Quote, Read, Recall, Respond", "Study, Quote, Read, Revise, Review"], "correct": 1}, {"text": "What is the purpose of the Survey step in SQ3R?", "options": ["Memorize facts", "Identify key ideas", "Highlight text", "Answer questions"], "correct": 1}, {"text": "Why is questioning important before reading?", "options": ["It saves time", "It helps discover knowledge actively", "It replaces reading", "It reduces workload"], "correct": 1}, {"text": "Which scientist is associated with classical conditioning?", "options": ["Skinner", "Watson", "Pavlov", "Freud"], "correct": 2}, {"text": "What is the unconditioned stimulus (US) in Pavlov's experiment?", "options": ["Bell", "Salivation", "Food", "Dog"], "correct": 2}, {"text": "What does Bloom's Taxonomy help students do?", "options": ["Read faster", "Organize schedules", "Develop deeper levels of thinking", "Improve handwriting"], "correct": 2}, {"text": "Which level of Bloom's Taxonomy involves judging ideas?", "options": ["Remember", "Understand", "Evaluate", "Apply"], "correct": 2}, {"text": "What is the main goal of the 'Read' step in SQ3R?", "options": ["Skim the text", "Answer Q-stage questions", "Memorize definitions", "Rewrite the chapter"], "correct": 1}, {"text": "What is one reward of annotating and highlighting text?", "options": ["Higher resale value", "Faster reading speed", "Greater depth of learning", "Less time studying"], "correct": 2}], "tfs": [{"text": "Mary Haynes found it easier to organize her ideas in written papers than to discuss them in person.", "correct": false}, {"text": "In the SQ3R system, the 'Survey' step is compared to checking a map before starting a trip to identify key ideas.", "correct": true}, {"text": "College reading assignments should be prioritized solely based on their complexity, regardless of the deadline.", "correct": false}, {"text": "To manage technology distractions, students should limit web browsing, texting, and emails while studying.", "correct": true}, {"text": "In Bloom's Taxonomy, 'Remembering' is considered a higher-level thinking skill than 'Evaluating.'", "correct": false}, {"text": "Writing questions based on chapter headings is an effective way to engage with the material during the 'Question' phase of SQ3R.", "correct": true}, {"text": "Highlighting is considered a complete learning strategy on its own and should be done as extensively as possible.", "correct": false}, {"text": "According to the text, a clear purpose for reading helps a student determine how much time and effort to invest in an assignment.", "correct": true}, {"text": "'Front matter' in a textbook includes items like the glossary, index, and bibliography.", "correct": false}, {"text": "Annotating a text by writing in the margins can improve memory and help with future studying.", "correct": true}]}, {"title": "Chapter 7 — Note-Taking, Memory & Studying", "mcqs": [{"text": "What is the main focus of Chapter 7?", "options": ["Reading comprehension", "Time management", "Note-taking, memory, and studying", "Writing research papers"], "correct": 2}, {"text": "Why do many college students struggle to retain what they learn?", "options": ["Classes are too short", "Poor note-taking and study habits", "Too many exams", "Lack of motivation"], "correct": 1}, {"text": "What was Chandra McQueen's main goal in attending college?", "options": ["To join student government", "To earn athletic scholarships", "To be the first in her family to graduate", "To become a professor"], "correct": 2}, {"text": "Which activity was NOT part of Chandra's high-school achievements?", "options": ["National Honor Society", "Cheerleading", "Debate team", "Track running"], "correct": 2}, {"text": "What majors did Chandra pursue in college?", "options": ["Psychology and Sociology", "American Government and Sociology", "History and Political Science", "English and Communication"], "correct": 1}, {"text": "What academic challenge did Chandra face in college?", "options": ["Difficulty managing time", "Trouble adjusting to online classes", "Overwhelming large lecture classes", "Lack of interest in coursework"], "correct": 2}, {"text": "Why did poor note-taking negatively affect Chandra's performance?", "options": ["She skipped classes", "She could not study effectively", "She lacked textbooks", "She missed deadlines"], "correct": 1}, {"text": "What lesson can students learn from Chandra's experience?", "options": ["Studying alone is best", "Learning how to learn is essential", "Natural intelligence is enough", "Lectures are unnecessary"], "correct": 1}, {"text": "Why is it important to review notes soon after class?", "options": ["Notes are usually complete", "It reduces homework", "It helps fill gaps and clarify ideas", "It replaces studying"], "correct": 2}, {"text": "What is the purpose of the 24-Hour Rule?", "options": ["To finish homework quickly", "To review notes before exams", "To strengthen memory and retention", "To rewrite notes neatly"], "correct": 2}, {"text": "Which action is part of revising notes effectively?", "options": ["Copying notes word for word", "Highlighting key points", "Ignoring unclear sections", "Memorizing without review"], "correct": 1}, {"text": "Which note-taking method uses Roman numerals and indentation?", "options": ["Cornell Method", "Guided Notes", "Outline Method", "Think Link"], "correct": 2}, {"text": "What is the Cornell Note-Taking System best used for?", "options": ["Artistic note-taking", "Recording lectures quickly", "Organizing notes for review and self-quizzing", "Group discussions"], "correct": 2}, {"text": "What is another name for a Think Link?", "options": ["Outline", "Guided Notes", "Mind map", "Summary sheet"], "correct": 2}, {"text": "Why are Think Links especially helpful?", "options": ["They reduce writing", "They replace textbooks", "They help visual learners see connections", "They work best for exams only"], "correct": 2}, {"text": "Which study approach is recommended in the lecture?", "options": ["Always study alone", "Always study in groups", "Mix solo study with group study", "Study only with close friends"], "correct": 2}, {"text": "Who should you avoid studying with?", "options": ["Class toppers", "Friends who distract you", "Quiet classmates", "Study partners"], "correct": 1}, {"text": "When evaluating study materials, what should students focus on?", "options": ["Studying everything", "Memorizing slides only", "What is most important", "What is easiest"], "correct": 2}, {"text": "Which strategy helps maintain focus and motivation during study sessions?", "options": ["Studying without breaks", "Making a checklist and crossing items off", "Multitasking", "Studying late at night"], "correct": 1}, {"text": "Taking notes while reading helps students mainly by:", "options": ["Copying information", "Thinking critically about what matters", "Finishing faster", "Avoiding textbooks"], "correct": 1}, {"text": "How often should notes ideally be reviewed?", "options": ["Only before exams", "Every day", "Every 1–2 weeks", "Once a month"], "correct": 2}, {"text": "Why is understanding important for memory?", "options": ["It reduces reading time", "Meaningful information is easier to remember", "It eliminates the need to review", "It replaces memorization"], "correct": 1}, {"text": "What does the word antebellum mean?", "options": ["After the war", "During the war", "Before the war", "Without war"], "correct": 2}, {"text": "Which study schedule is most effective according to the lecture?", "options": ["One long session", "Cramming the night before", "Short, frequent study sessions", "Studying only on weekends"], "correct": 2}, {"text": "Asking questions like cause, effect, and success helps improve memory through:", "options": ["Memorization", "Guessing", "Analytical thinking", "Rewriting"], "correct": 2}, {"text": "What is the chunking strategy used for?", "options": ["Writing essays", "Breaking large information into smaller parts", "Speed reading", "Group discussions"], "correct": 1}, {"text": "How many items should a memory chunk ideally contain?", "options": ["2–3", "4–6", "7–10", "15–20"], "correct": 2}, {"text": "Which part of a study session is most often forgotten?", "options": ["Beginning", "End", "Middle", "Last review"], "correct": 2}, {"text": "Which method involves saying information out loud in your own words?", "options": ["Rehearse", "Recite", "Highlight", "Chunk"], "correct": 1}, {"text": "What is the main purpose of using keywords?", "options": ["To shorten lectures", "To trigger memory", "To decorate notes", "To replace studying"], "correct": 1}, {"text": "What is written on the front of a flash card?", "options": ["Definition", "Explanation", "Term or idea", "Example"], "correct": 2}, {"text": "Which tip improves flash card effectiveness?", "options": ["Study only before exams", "Keep cards in order", "Shuffle cards regularly", "Use only one direction"], "correct": 2}, {"text": "Audio strategies are especially helpful for which type of learners?", "options": ["Visual", "Kinesthetic", "Auditory", "Logical"], "correct": 2}, {"text": "Why is summarizing and creating master notes useful?", "options": ["It saves class time", "It improves long-term understanding and memory", "It replaces exams", "It avoids reading"], "correct": 1}, {"text": "What is the final step in effective studying?", "options": ["Making flash cards", "Reviewing repeatedly until recall is possible without notes", "Studying with friends", "Highlighting textbooks"], "correct": 1}], "tfs": [{"text": "Chandra McQueen was a double major in American Government and Sociology at the University of Virginia.", "correct": true}, {"text": "The '24-Hour Rule' suggests that students should wait at least 24 hours before reviewing their notes to let the information sink in.", "correct": false}, {"text": "A formal outline uses Roman numerals, letters, and numbers to show the hierarchy of ideas.", "correct": true}, {"text": "The Cornell Note-Taking System involves dividing a page into three sections: the Cue Column, the Notes Section, and the Summary Section.", "correct": true}, {"text": "'Think Links' are strictly linear note-taking methods and do not use shapes or lines to connect ideas.", "correct": false}, {"text": "A 'Jellyfish Map' is a design where the main idea is placed at the bottom, with supporting details growing upward like bubbles.", "correct": false}, {"text": "Guided notes are frameworks provided by instructors, such as PowerPoint outlines, that require students to fill in specific details.", "correct": true}, {"text": "Effective note-taking and study habits are considered essential skills for success in college.", "correct": true}, {"text": "Chandra McQueen's academic struggle in college was partly due to large lecture classes being overwhelming compared to her high school experience.", "correct": true}, {"text": "The '24-Hour Rule' for note revision suggests that waiting several days to review notes is better for strengthening neural pathways.", "correct": false}, {"text": "In an informal outline, students typically use Roman numerals and letters to maintain a strict hierarchy.", "correct": false}, {"text": "The Cornell Note-Taking System, also known as the T-Note System, includes a specific 2-inch section at the bottom for summarizing key ideas.", "correct": true}, {"text": "A 'Think Link' is a visual note-taking method that is also known as a mind map or word web.", "correct": true}, {"text": "According to the lecture, visual strategies like Think Links are often too detailed for initial in-class note-taking but are very useful for later study and review.", "correct": true}]}, {"title": "Chapter 8 — Test Taking", "mcqs": [{"text": "What is the main focus of Chapter 8: 'Test Taking – How Can You Show What You Know?'", "options": ["Memorizing facts quickly", "Preparing, persistence, and strategy", "Avoiding difficult tests", "Competing with other students"], "correct": 1}, {"text": "What challenge did Suzanne Malveaux struggle with from a young age?", "options": ["Math anxiety", "Reading disability", "Stuttering", "Lack of motivation"], "correct": 2}, {"text": "What major academic change happened for Suzanne in fifth grade?", "options": ["She changed schools", "Learning began to 'click'", "She stopped struggling", "She left the gifted program"], "correct": 1}, {"text": "Suzanne Malveaux graduated cum laude from which university?", "options": ["Columbia University", "Yale University", "Harvard University", "Stanford University"], "correct": 2}, {"text": "What does the Latin term cum laude mean?", "options": ["With struggle", "With praise or honor", "With difficulty", "With excellence only"], "correct": 1}, {"text": "Suzanne's first professional 'test' was:", "options": ["A written journalism exam", "A documentary project", "A live on-camera crime report", "An interview with a producer"], "correct": 2}, {"text": "Why did Suzanne think she had failed during her first live report?", "options": ["She forgot her lines", "The camera stopped", "The microphone shook in her hands", "She misread the script"], "correct": 2}, {"text": "According to the lecture, tests should be viewed as:", "options": ["Roadblocks", "Competitions", "Measures of learning", "Punishments"], "correct": 2}, {"text": "The proverb 'Forewarned is forearmed' means:", "options": ["Practice makes perfect", "Tests are unavoidable", "Being informed helps you prepare", "Knowledge comes with experience"], "correct": 2}, {"text": "Which of the following is an example of an objective test question?", "options": ["Essay", "Short paragraph", "Multiple choice", "Reflection paper"], "correct": 2}, {"text": "Why are open-book tests often harder?", "options": ["They take more time", "Students relax too much", "Questions are more analytical", "Books are confusing"], "correct": 2}, {"text": "What is the best way to study for tests according to the lecture?", "options": ["Cramming the night before", "Studying only easy topics", "Small, regular study sessions", "Skipping review sessions"], "correct": 2}, {"text": "SMART goals are useful because they are:", "options": ["Fast and simple", "Flexible and creative", "Specific, measurable, achievable, realistic, and time-framed", "Based on memory"], "correct": 2}, {"text": "One major cause of test anxiety is:", "options": ["Difficult teachers", "Lack of preparation", "Long exams", "Quiet test rooms"], "correct": 1}, {"text": "Tests measure:", "options": ["Intelligence", "Personal worth", "Performance, not identity", "Future success only"], "correct": 2}, {"text": "According to research mentioned in the slides, why is it beneficial to write down your feelings about stress before a test?", "options": ["It helps you practice your handwriting for the exam.", "It can help reduce anxiety and improve overall scores.", "It serves as a way to memorize key terms.", "It allows the teacher to understand your mental state."], "correct": 1}, {"text": "When performing the physical relaxation exercise described in the lecture, how long should you push down with your feet and pull up on your chair?", "options": ["2 seconds", "5 seconds", "15 seconds", "1 minute"], "correct": 1}, {"text": "What is a recommended strategy to use immediately after sitting down for a test but before you start answering?", "options": ["Start with the hardest question to get it over with.", "Write down key facts, formulas, or terms.", "Close your eyes and wait for the signal to begin.", "Ask a friend for a quick tip."], "correct": 1}, {"text": "When using a machine-scored test, which pencil is specifically mentioned as the correct one to use?", "options": ["#1 pencil", "#3 pencil", "#2 pencil", "Any mechanical pencil"], "correct": 2}, {"text": "If you encounter a question that you are stuck on, what is the best strategy according to the 'Test-Taking Techniques' slide?", "options": ["Spend as much time as needed until you solve it.", "Mark it and come back to it later.", "Guess immediately and move on without looking back.", "Leave it blank to avoid losing points."], "correct": 1}, {"text": "Which of the following is a specific recommendation for succeeding on math tests?", "options": ["Only write down the final answer to save time.", "Show your work clearly.", "Skip any questions that involve large numbers.", "Use a red pen to highlight the final result."], "correct": 1}, {"text": "Which of the following is considered a long-term consequence of cheating (loss of academic integrity)?", "options": ["Getting a slightly better grade on one assignment.", "Losing the opportunity to actually learn the material.", "Saving time during the study week.", "Reducing the amount of stress for that specific test."], "correct": 1}, {"text": "Which modern method is listed as a cheating temptation to avoid in the lecture?", "options": ["Using a physical dictionary.", "Saving answers in calculators.", "Using a highlighter on the question paper.", "Taking notes on a piece of scrap paper provided by the teacher."], "correct": 1}, {"text": "What are 'objective questions' (like multiple choice or T/F) designed to test?", "options": ["Your ability to write long, persuasive essays.", "Your knowledge using short or fixed answers.", "Your creative thinking skills.", "Your personal opinion on the subject matter."], "correct": 1}, {"text": "According to the slides, what is the '#1 Strategy' for test-taking?", "options": ["Learning how to guess effectively.", "Knowing the material through solid preparation.", "Finding the easiest seat in the classroom.", "Using a specific type of pen."], "correct": 1}, {"text": "If a test includes a reading passage, what should you do first to save time?", "options": ["Read the entire passage twice.", "Read the questions first to know what to look for.", "Start by summarizing the passage in your head.", "Look for the longest paragraph in the passage."], "correct": 1}, {"text": "In multiple-choice questions, what are words like 'always,' 'only,' and 'never' called?", "options": ["Negatives", "Stems", "Qualifiers", "Options"], "correct": 2}, {"text": "What is a recommended strategy for tackling matching questions efficiently?", "options": ["Start with the column that has shorter entries.", "Start with the column that has longer entries.", "Match the first items in both columns immediately.", "Work from the bottom of the list to the top."], "correct": 1}, {"text": "When answering fill-in-the-blank questions, what should you check your answer for?", "options": ["Grammar, logic, and factual accuracy.", "Only that the word fits in the physical space provided.", "If the word is the longest possible choice.", "If the word starts with a capital letter."], "correct": 0}, {"text": "What does a 'long blank' in a fill-in-the-blank question typically suggest?", "options": ["A single, short word is needed.", "The answer is likely a longer phrase.", "The question is optional.", "You should skip the question."], "correct": 1}, {"text": "What specific skills do essay (subjective) questions primarily test?", "options": ["Speed and multiple-choice elimination", "Knowledge, organization, critical thinking, and writing under pressure", "Fact memorization and artistic handwriting", "Digital literacy and research skills"], "correct": 1}, {"text": "In a 20-minute essay exam, how much time is recommended specifically for drafting the response?", "options": ["5 minutes", "10 minutes", "15 minutes", "20 minutes"], "correct": 1}, {"text": "Why is it important to underline 'action verbs' like analyze or compare in an essay prompt?", "options": ["They help you check for spelling errors", "They indicate how long the essay should be", "They tell you exactly what kind of answer is expected", "They act as the main thesis statement"], "correct": 2}, {"text": "What should be the very first thing you write when drafting your essay?", "options": ["A brief conclusion", "Your thesis statement", "A list of references", "A summary of the action verbs"], "correct": 1}, {"text": "If you 'freeze' during an essay test, what is a recommended 'trick' to get started?", "options": ["Wait until the last 5 minutes to write", "Start on page two and write the introduction later", "Ask the instructor for the first paragraph", "Skip the essay and only answer multiple-choice"], "correct": 1}, {"text": "Which of the following is a tip for ensuring neatness in a handwritten exam?", "options": ["Write as small as possible", "Use cursive only", "Print neatly and skip lines", "Write on both sides of every page"], "correct": 2}, {"text": "Instead of getting discouraged by a low grade, what should a student do?", "options": ["Ignore the feedback and move on", "Ask what they can learn and do better next time", "Assume the test was unfair", "Focus only on the grade rather than comments"], "correct": 1}, {"text": "How can a student 'fill in the gaps' in their knowledge after a test?", "options": ["Memorize the questions they got right", "Redo missed questions and rewrite essay answers", "Stop studying that specific topic", "Avoid reading the instructor's comments"], "correct": 1}, {"text": "Why are final exams considered a 'major commitment'?", "options": ["They usually only cover the last chapter", "They are always multiple-choice", "They often cover the entire course and require deeper review", "They do not require any planning"], "correct": 2}, {"text": "When should you start planning your final exam study schedule?", "options": ["The night before the first exam", "A week in advance", "After all classes have officially ended", "Only during the reading period"], "correct": 1}, {"text": "If the library is full during finals week, which alternative location is suggested?", "options": ["A crowded coffee shop", "An empty classroom", "The campus gym", "A noisy dormitory hallway"], "correct": 1}, {"text": "According to the 'Professor tip,' what should you do the night before a final?", "options": ["Pull an all-nighter", "Review new material until 4:00 AM", "Stop studying and let your brain rest", "Drink as much caffeine as possible"], "correct": 2}, {"text": "What is the first step in creating a 'Master Note Set'?", "options": ["Reciting the notes out loud", "Condensing material to key ideas and main points", "Copying every sentence from the textbook", "Creating a one-page summary"], "correct": 1}, {"text": "How should a 'Study Sheet' be used?", "options": ["To replace your master notes entirely", "As a one-page summary to study quickly and easily", "To write down everything you don't know", "Only during the actual exam"], "correct": 1}, {"text": "What is the ultimate goal of reviewing and reciting your material?", "options": ["To recognize the material when you see it", "To be able to recall everything without notes", "To finish studying in under 30 minutes", "To find errors in the textbook"], "correct": 1}], "tfs": [{"text": "Suzanne Malveaux graduated from Harvard University with a degree in journalism.", "correct": false}, {"text": "Instructors often design open-book or online tests with more difficult, analytical questions.", "correct": true}, {"text": "Cramming is considered the most effective method for long-term learning and memory retention.", "correct": false}, {"text": "According to the 'SMART' goal framework, the 'A' stands for 'Analytical.'", "correct": false}, {"text": "Tests are intended to measure a student's personal worth and long-term potential for success.", "correct": false}, {"text": "Effective physical preparation for a test includes eating a light, protein-rich meal rather than sugary snacks.", "correct": true}, {"text": "Objective test questions include essay formats that require subjective interpretation.", "correct": false}, {"text": "One way to manage test anxiety is to arrive early and choose a seat away from potential distractions.", "correct": true}, {"text": "When taking a machine-scored test, it is important to check that the question number on the test matches the answer number on the bubble sheet.", "correct": true}, {"text": "If a statement contains an absolute qualifier like 'always' or 'all,' the statement is usually true.", "correct": false}, {"text": "When answering matching questions, it is more efficient to start with the column that contains the longer entries.", "correct": true}, {"text": "On a math test, you should leave a question blank if you are not certain of the final answer.", "correct": false}, {"text": "If you are faced with a reading passage, you should read the passage first and then look at the questions.", "correct": false}, {"text": "Research suggests that writing about your test-related stress before an exam can help reduce anxiety and improve your overall score.", "correct": true}, {"text": "On machine-scored tests, it is best to start with the most difficult questions first to ensure you have enough time to finish them.", "correct": false}, {"text": "Absolute qualifiers, such as the words 'always,' 'only,' or 'all,' often make a statement in a true-or-false question false.", "correct": true}, {"text": "When taking a math test, you should leave a question blank if you are unsure of the answer rather than risking an incorrect calculation.", "correct": false}, {"text": "Conservative qualifiers like 'usually,' 'sometimes,' or 'often' frequently make a true-or-false statement true.", "correct": true}]}];
+
+const container = document.getElementById('questions-container');
+const form = document.getElementById('quiz-form');
+const submitBtn = document.getElementById('submit-btn');
+const resetBtn = document.getElementById('reset-btn');
+const progressText = document.getElementById('progress-text');
+const scorePanel = document.getElementById('score-panel');
+
+let totalQuestions = 0;
+let submitted = false;
+
+function renderQuiz() {
+  let qIndex = 0;
+  let html = '';
+
+  QUIZ_DATA.forEach(ch => {
+    html += `<div class="chapter-card">
+      <h2>${escapeHtml(ch.title)}</h2>
+      <div class="ch-meta">${ch.mcqs.length} multiple choice · ${ch.tfs.length} true/false</div>
+    </div>`;
+
+    if (ch.mcqs.length > 0) html += `<div class="section-label">Multiple Choice</div>`;
+    ch.mcqs.forEach(q => {
+      qIndex++;
+      const qid = `q${qIndex}`;
+      const dataAttrs = `data-qid="${qid}" data-correct="${q.correct}" data-type="mcq"`;
+      let optsHtml = '';
+      q.options.forEach((opt, i) => {
+        const letter = String.fromCharCode(65 + i);
+        optsHtml += `
+          <label class="opt-label" data-opt-idx="${i}">
+            <input type="radio" name="${qid}" value="${i}" required>
+            <span><span class="opt-letter">${letter})</span> ${escapeHtml(opt)}</span>
+          </label>`;
+      });
+      html += `<div class="q-card" ${dataAttrs}>
+        <div class="q-text"><span class="num">${qIndex}.</span>${escapeHtml(q.text)}<span class="req-star">*</span></div>
+        <div class="options">${optsHtml}</div>
+      </div>`;
+    });
+
+    if (ch.tfs.length > 0) html += `<div class="section-label">True / False</div>`;
+    ch.tfs.forEach(q => {
+      qIndex++;
+      const qid = `q${qIndex}`;
+      const correctVal = q.correct ? 'true' : 'false';
+      const dataAttrs = `data-qid="${qid}" data-correct="${correctVal}" data-type="tf"`;
+      html += `<div class="q-card" ${dataAttrs}>
+        <div class="q-text"><span class="num">${qIndex}.</span>${escapeHtml(q.text)}<span class="req-star">*</span></div>
+        <div class="options">
+          <label class="opt-label" data-opt-val="true">
+            <input type="radio" name="${qid}" value="true" required>
+            <span>True</span>
+          </label>
+          <label class="opt-label" data-opt-val="false">
+            <input type="radio" name="${qid}" value="false" required>
+            <span>False</span>
+          </label>
+        </div>
+      </div>`;
+    });
+  });
+
+  totalQuestions = qIndex;
+  container.innerHTML = html;
+  updateProgress();
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+
+function updateProgress() {
+  const answered = form.querySelectorAll('input[type=radio]:checked').length;
+  progressText.textContent = `${answered} of ${totalQuestions} answered`;
+}
+
+form.addEventListener('change', updateProgress);
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  if (submitted) return;
+  gradeQuiz();
+});
+
+function gradeQuiz() {
+  let correct = 0, wrong = 0, blank = 0;
+  const cards = container.querySelectorAll('.q-card');
+
+  cards.forEach(card => {
+    const qid = card.dataset.qid;
+    const type = card.dataset.type;
+    const correctVal = card.dataset.correct;
+    const picked = form.querySelector(`input[name="${qid}"]:checked`);
+    const labels = card.querySelectorAll('.opt-label');
+
+    card.querySelectorAll('input[type=radio]').forEach(r => r.disabled = true);
+
+    if (!picked) {
+      blank++;
+      card.classList.add('unanswered');
+      labels.forEach(l => {
+        const matches = type === 'mcq'
+          ? l.dataset.optIdx === correctVal
+          : l.dataset.optVal === correctVal;
+        if (matches) l.classList.add('correct-opt');
+      });
+      const tag = document.createElement('span');
+      tag.className = 'result-tag r-blank';
+      tag.textContent = 'Skipped';
+      card.appendChild(tag);
+      return;
+    }
+
+    const pickedVal = picked.value;
+    const isCorrect = pickedVal === correctVal;
+
+    labels.forEach(l => {
+      const valMatch = type === 'mcq'
+        ? l.dataset.optIdx === correctVal
+        : l.dataset.optVal === correctVal;
+      const pickedMatch = type === 'mcq'
+        ? l.dataset.optIdx === pickedVal
+        : l.dataset.optVal === pickedVal;
+
+      if (valMatch) l.classList.add('correct-opt');
+      if (pickedMatch && !isCorrect) l.classList.add('wrong-pick');
+    });
+
+    const tag = document.createElement('span');
+    tag.className = 'result-tag ' + (isCorrect ? 'r-correct' : 'r-wrong');
+    tag.textContent = isCorrect ? '✓ Correct' : '✗ Incorrect';
+    card.appendChild(tag);
+
+    if (isCorrect) {
+      correct++;
+      card.classList.add('correct');
+    } else {
+      wrong++;
+      card.classList.add('incorrect');
+    }
+  });
+
+  document.getElementById('score-big').textContent = `${correct} / ${totalQuestions}`;
+  const pct = ((correct / totalQuestions) * 100).toFixed(1);
+  document.getElementById('score-pct').textContent = `${pct}%`;
+  document.getElementById('s-correct').textContent = correct;
+  document.getElementById('s-wrong').textContent = wrong;
+  document.getElementById('s-blank').textContent = blank;
+  scorePanel.classList.remove('hidden');
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitted';
+  submitted = true;
+
+  scorePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+resetBtn.addEventListener('click', () => {
+  if (submitted && !confirm('Reset the form and start over?')) return;
+  if (!submitted && !confirm('Clear all your answers?')) return;
+  location.reload();
+});
+
+renderQuiz();
+</script>
+</body>
+</html>
